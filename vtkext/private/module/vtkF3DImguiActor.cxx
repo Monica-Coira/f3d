@@ -273,6 +273,7 @@ struct vtkF3DImguiActor::Internals
   vtkSmartPointer<vtkOpenGLBufferObject> IndexBuffer;
   vtkSmartPointer<vtkShaderProgram> Program;
   vtkSmartPointer<vtkTextureObject> LogoTexture;
+  vtkSmartPointer<vtkF3DImguiConsole> Console;
 };
 
 namespace
@@ -820,8 +821,19 @@ void vtkF3DImguiActor::RenderFpsCounter()
   winSize.x += 2.f * ImGui::GetStyle().WindowPadding.x;
   winSize.y += 2.f * ImGui::GetStyle().WindowPadding.y;
 
-  ImVec2 position(
-    viewport->WorkSize.x - winSize.x - margin, viewport->WorkSize.y - winSize.y - margin);
+  float xPosition = viewport->WorkSize.x - winSize.x - margin;
+
+  if (this->ConsoleBadgeEnabled)
+  {
+    auto console = static_cast<vtkF3DImguiConsole*>(vtkOutputWindow::GetInstance());
+    if (console && console->HasBadge())
+    {
+      ImVec2 badgeSize = console->GetBadgeSize();
+      xPosition -= (badgeSize.x + margin);
+    }
+  }
+
+  ImVec2 position(xPosition, margin);
 
   ::SetupNextWindow(position, winSize);
   ImGui::SetNextWindowBgAlpha(this->BackdropOpacity);
