@@ -56,6 +56,11 @@ public:
   ImVec2 GetBadgeSize();
 
   /**
+   * Return true if the console badge is visible
+   */
+  bool HasBadge();
+
+  /**
    * Set the callback to get completion candidates
    */
   void SetCompletionCallback(

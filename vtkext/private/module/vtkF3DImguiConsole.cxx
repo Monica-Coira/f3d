@@ -460,3 +460,9 @@ void vtkF3DImguiConsole::SetCompletionCallback(
 {
   this->Pimpl->CompletionCallback = std::move(callback);
 }
+
+//----------------------------------------------------------------------------
+bool vtkF3DImguiConsole::HasBadge()
+{
+  return this->Pimpl->NewError || this->Pimpl->NewWarning;
+}
